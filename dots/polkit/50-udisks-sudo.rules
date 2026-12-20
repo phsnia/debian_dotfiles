@@ -1,0 +1,11 @@
+// Let members of the "sudo" group mount/unmount removable drives from Thunar
+// without a password prompt. Install to /etc/polkit-1/rules.d/
+polkit.addRule(function(action, subject) {
+    if ((action.id == "org.freedesktop.udisks2.filesystem-mount" ||
+         action.id == "org.freedesktop.udisks2.filesystem-mount-system" ||
+         action.id == "org.freedesktop.udisks2.eject-media" ||
+         action.id == "org.freedesktop.udisks2.power-off-drive") &&
+        subject.isInGroup("sudo")) {
+        return polkit.Result.YES;
+    }
+});
